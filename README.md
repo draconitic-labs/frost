@@ -84,24 +84,30 @@ On the same computer, [Basalt](https://github.com/jesdga95/basalt) answered six 
 
 [`kernels/projection.cu`](kernels/projection.cu) multiplies quantized weights. The same file, compiled by NVIDIA's compiler and by AMD's, gives the same bits on both cards for all 2,048 rows compared.
 
-| Medians of three runs | BC-160 | RTX 5060 Ti, in use |
+| Middle of all runs (lowest–highest) | BC-160, 9 runs | RTX 5060 Ti 16 GB, 10 runs |
 | --- | ---: | ---: |
-| Reading its own memory | 459, 461, 462 GB/s | 324, 326, 182 GB/s |
-| FP32 multiply-adds | 6.8, 7.3, 7.4 TFLOP/s | 17.1, 18.5, 18.2 TFLOP/s |
-| Computer to card | 3.5, 3.5, 3.5 GB/s | 24.7, 24.0, 25.1 GB/s |
-| Card to computer | 3.5, 3.6, 3.6 GB/s | 28.1, 24.5, 27.9 GB/s |
-| Q4_K weights, one vector | 119, 121, 120 GB/s | 182, 177, 122 GB/s |
-| Q4_K weights, eight vectors at once, each counted | 109, 109, 109 GB/s | 424, 457, 356 GB/s |
-| Q8_0 weights, one vector | 130, 129, 130 GB/s | 287, 386, 214 GB/s |
-| Q8_0 weights, eight vectors at once, each counted | 183, 186, 186 GB/s | 832, 911, 574 GB/s |
+| Reading its own memory | 462 (454–463) GB/s | 399 (369–417) GB/s |
+| FP32 multiply-adds | 7.4 (6.4–7.4) TFLOP/s | 22.4 (21.7–23.2) TFLOP/s |
+| Computer to card | 3.5 (2.4–3.5) GB/s | 24.2 (22.3–25.1) GB/s |
+| Card to computer | 3.5 (3.0–3.6) GB/s | 26.2 (24.7–27.7) GB/s |
+| Q4_K weights, one vector | 121 (89–121) GB/s | 216 (207–219) GB/s |
+| Q4_K weights, eight vectors at once, each counted | 109 (89–110) GB/s | 563 (524–570) GB/s |
+| Q8_0 weights, one vector | 130 (108–130) GB/s | 395 (357–399) GB/s |
+| Q8_0 weights, eight vectors at once, each counted | 186 (150–186) GB/s | 1,072 (994–1,087) GB/s |
 
-4 GiB of weights, December 30, 2026, Fedora 44, kernel 7.3.11, HIP 7.1.1, NVIDIA driver 620.85.02. The BC-160 sat in a PCIe 3.0 x4 slot, drew 96 to 147 W and reached 72 °C, and nothing else used it during these runs. The RTX was drawing a desktop and running other work, so its numbers are low: its best single passes were 402 GB/s reading memory and 219 GB/s with Q4_K. While another program shared the BC-160, Q4_K fell to between 19 and 49 GB/s. [All runs](bench/results)
+December 30, 2026, 5:13 to 5:31 pm, with [v0.1.0](https://github.com/draconitic-labs/frost/tree/v0.1.0) and 4 GiB of weights. A run's figure is the median of its passes, and no run is left out. [Every run, with clocks, power and temperature](bench/results/2026-12-30-evening)
 
-Measure your own card. It takes about a minute and needs Python, with no packages.
+- **Computer:** i5-12400, 32 GB, Fedora 44, kernel 7.3.11. The processor was busy with other work, at a load of 39 to 52.
+- **RTX 5060 Ti:** driver 620.85.02, PCIe 5.0 x8, 180 W limit. The core ran at 2,730 to 2,790 MHz and the memory at 13,801 MHz, at 138 to 172 W and 70 to 75 °C. It was also drawing the desktop, and other programs took 0 to 12% of its time in a typical second of a run, with single seconds up to 95%.
+- **BC-160:** HIP 7.1.1, PCIe 3.0 x4, about 1,605 MHz core and 1,000 MHz memory, 92 to 147 W under load, up to 75 °C.
+- **While other programs used the cards**, [that afternoon](bench/results): 122 to 182 GB/s for Q4_K with one vector on the RTX, and 19 to 49 GB/s on the BC-160.
+
+Measure your own card. It needs Python, with no packages. One run takes under a minute.
 
 ```bash
 python3 bench/cards.py nvidia
 python3 bench/cards.py amd --arch gfx1011
+python3 bench/repeat.py nvidia --runs 10 --out results
 ```
 
 On Fedora, `sudo dnf install rocm-hip` provides what the AMD side needs. `--arch` is the compiler's name for your chip.

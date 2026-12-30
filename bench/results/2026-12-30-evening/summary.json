@@ -1,0 +1,219 @@
+{
+ "date": "2026-12-30",
+ "commit": "c030d2256621f566e212e88fe0c9f79b7d48b40f",
+ "tag": "v0.1.0",
+ "changed_since_commit": false,
+ "command": {
+  "rtx5060ti": "python3 bench/repeat.py nvidia --runs 10 --out results",
+  "bc160": "python3 bench/repeat.py amd --runs 9 --arch gfx1011 --out results"
+ },
+ "linux": "7.3.11-200.fc44.x86_64",
+ "gib_of_weights": 4.0,
+ "rtx5060ti": {
+  "card": {
+   "name": "NVIDIA GeForce RTX 5060 Ti",
+   "driver_version": "620.85.02",
+   "vbios_version": "98.06.39.80.07",
+   "power.limit": "180.00",
+   "clocks.max.sm": "3210",
+   "clocks.max.mem": "14001",
+   "pcie.link.gen.max": "5",
+   "pcie.link.width.max": "16",
+   "memory.total": "16311"
+  },
+  "runs": 10,
+  "from": "17:27:44",
+  "to": "17:31:18",
+  "before": {
+   "time": "17:27:44",
+   "others_busy_percent": {
+    "middle": 5.0,
+    "lowest": 0,
+    "highest": 24
+   },
+   "pstate": "P1",
+   "clocks.sm": "2715",
+   "clocks.mem": "13801",
+   "power.draw.instant": "33.30",
+   "temperature.gpu": "46.82",
+   "utilization.gpu": "7",
+   "clocks_event_reasons.active": "0x0000000000000400",
+   "pcie.link.gen.current": "5",
+   "pcie.link.width.current": "8",
+   "memory.used": "5373"
+  },
+  "after": {
+   "time": "17:31:26",
+   "others_busy_percent": {
+    "middle": 1.0,
+    "lowest": 0,
+    "highest": 3
+   },
+   "pstate": "P3",
+   "clocks.sm": "945",
+   "clocks.mem": "7001",
+   "power.draw.instant": "20.12",
+   "temperature.gpu": "51.18",
+   "utilization.gpu": "3",
+   "clocks_event_reasons.active": "0x0000000000000400",
+   "pcie.link.gen.current": "5",
+   "pcie.link.width.current": "8",
+   "memory.used": "4788"
+  },
+  "during": {
+   "others_busy_percent": {
+    "lowest_run": 0,
+    "highest_run": 11.5,
+    "highest_second": 95
+   },
+   "core_mhz": {
+    "lowest_run": 2730.0,
+    "highest_run": 2790.0,
+    "highest_second": 2865.0
+   },
+   "memory_mhz": {
+    "lowest_run": 13801.0,
+    "highest_run": 13801.0,
+    "highest_second": 13801.0
+   },
+   "watts": {
+    "lowest_run": 138.19,
+    "highest_run": 171.86,
+    "highest_second": 214.98
+   },
+   "celsius": {
+    "lowest_run": 70.41,
+    "highest_run": 75.33,
+    "highest_second": 79.14
+   }
+  },
+  "pstates": [
+   "P1"
+  ],
+  "clock_limits": [
+   "0x0000000000000004",
+   "0x0000000000000400"
+  ],
+  "pcie": [
+   "gen 5 x8"
+  ],
+  "tests": {
+   "memory read": {
+    "middle": 398.73,
+    "lowest": 368.61,
+    "highest": 416.97,
+    "unit": "GB/s"
+   },
+   "FP32 multiply-add": {
+    "middle": 22.44,
+    "lowest": 21.66,
+    "highest": 23.18,
+    "unit": "TFLOP/s"
+   },
+   "host to card": {
+    "middle": 24.16,
+    "lowest": 22.26,
+    "highest": 25.08,
+    "unit": "GB/s"
+   },
+   "card to host": {
+    "middle": 26.25,
+    "lowest": 24.68,
+    "highest": 27.73,
+    "unit": "GB/s"
+   },
+   "Q4_K matrix x 1 vector": {
+    "middle": 215.53,
+    "lowest": 207.45,
+    "highest": 218.53,
+    "unit": "GB/s"
+   },
+   "Q4_K matrix x 8 vectors": {
+    "middle": 562.73,
+    "lowest": 524.22,
+    "highest": 569.68,
+    "unit": "GB/s eff"
+   },
+   "Q8_0 matrix x 1 vector": {
+    "middle": 395.14,
+    "lowest": 357.18,
+    "highest": 399.36,
+    "unit": "GB/s"
+   },
+   "Q8_0 matrix x 8 vectors": {
+    "middle": 1072.09,
+    "lowest": 993.91,
+    "highest": 1086.74,
+    "unit": "GB/s eff"
+   }
+  }
+ },
+ "bc160": {
+  "runs": 9,
+  "from": "17:13:27",
+  "to": "17:17:52",
+  "tests": {
+   "memory read": {
+    "middle": 461.61,
+    "lowest": 454.12,
+    "highest": 462.86,
+    "unit": "GB/s"
+   },
+   "FP32 multiply-add": {
+    "middle": 7.36,
+    "lowest": 6.42,
+    "highest": 7.37,
+    "unit": "TFLOP/s"
+   },
+   "host to card": {
+    "middle": 3.5,
+    "lowest": 2.37,
+    "highest": 3.52,
+    "unit": "GB/s"
+   },
+   "card to host": {
+    "middle": 3.47,
+    "lowest": 2.95,
+    "highest": 3.57,
+    "unit": "GB/s"
+   },
+   "Q4_K matrix x 1 vector": {
+    "middle": 120.68,
+    "lowest": 88.83,
+    "highest": 120.76,
+    "unit": "GB/s"
+   },
+   "Q4_K matrix x 8 vectors": {
+    "middle": 109.45,
+    "lowest": 89.28,
+    "highest": 109.64,
+    "unit": "GB/s eff"
+   },
+   "Q8_0 matrix x 1 vector": {
+    "middle": 129.99,
+    "lowest": 108.2,
+    "highest": 130.03,
+    "unit": "GB/s"
+   },
+   "Q8_0 matrix x 8 vectors": {
+    "middle": 186.07,
+    "lowest": 150.46,
+    "highest": 186.22,
+    "unit": "GB/s eff"
+   }
+  }
+ },
+ "load_average": {
+  "middle": 43.3,
+  "lowest": 38.8,
+  "highest": 51.5
+ },
+ "answers": {
+  "files": 19,
+  "identical_to_the_last_bit": true,
+  "rows_each": {
+   "Q4_K": 1024,
+   "Q8_0": 1024
+  }
+ }
+}

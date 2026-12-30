@@ -1,0 +1,95 @@
+{
+ "card": "AMD Radeon Graphics",
+ "bus": "0000:0a:00.0",
+ "tests": {
+  "memory read": {
+   "median": 462.86,
+   "best": 465.18,
+   "worst": 460.21,
+   "unit": "GB/s",
+   "watts": 101.0,
+   "celsius": 59.0,
+   "core_mhz": 1612.0,
+   "memory_mhz": 1000.0
+  },
+  "FP32 multiply-add": {
+   "median": 7.33,
+   "best": 7.36,
+   "worst": 6.75,
+   "unit": "TFLOP/s",
+   "watts": 111.0,
+   "celsius": 65.0,
+   "core_mhz": 1604.0,
+   "memory_mhz": 1000.0
+  },
+  "host to card": {
+   "median": 3.49,
+   "best": 3.52,
+   "worst": 2.8,
+   "unit": "GB/s",
+   "watts": 36.0,
+   "celsius": 50.0,
+   "core_mhz": 1611.0,
+   "memory_mhz": 1000.0
+  },
+  "card to host": {
+   "median": 3.47,
+   "best": 3.57,
+   "worst": 2.8,
+   "unit": "GB/s",
+   "watts": 35.0,
+   "celsius": 50.0,
+   "core_mhz": 1611.0,
+   "memory_mhz": 1000.0
+  },
+  "Q4_K matrix x 1 vector": {
+   "median": 115.2,
+   "best": 120.75,
+   "worst": 85.32,
+   "unit": "GB/s",
+   "watts": 147.0,
+   "celsius": 73.0,
+   "core_mhz": 1603.0,
+   "memory_mhz": 1000.0,
+   "weights_bytes": 4293918720
+  },
+  "Q4_K matrix x 8 vectors": {
+   "median": 109.46,
+   "best": 109.73,
+   "worst": 86.08,
+   "unit": "GB/s eff",
+   "watts": 102.0,
+   "celsius": 64.0,
+   "core_mhz": 1606.0,
+   "memory_mhz": 1000.0
+  },
+  "Q8_0 matrix x 1 vector": {
+   "median": 128.85,
+   "best": 129.96,
+   "worst": 111.09,
+   "unit": "GB/s",
+   "watts": 123.0,
+   "celsius": 68.0,
+   "core_mhz": 1606.0,
+   "memory_mhz": 1000.0,
+   "weights_bytes": 4293787648
+  },
+  "Q8_0 matrix x 8 vectors": {
+   "median": 185.9,
+   "best": 186.26,
+   "worst": 142.15,
+   "unit": "GB/s eff",
+   "watts": 96.0,
+   "celsius": 63.0,
+   "core_mhz": 1606.0,
+   "memory_mhz": 1000.0
+  }
+ },
+ "started": "17:15:03",
+ "ended": "17:15:30",
+ "load_average": [
+  44.9,
+  53.2,
+  56.4
+ ]
+}

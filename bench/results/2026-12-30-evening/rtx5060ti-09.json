@@ -1,0 +1,131 @@
+{
+ "card": "NVIDIA GeForce RTX 5060 Ti",
+ "bus": "0000:01:00.0",
+ "tests": {
+  "memory read": {
+   "median": 411.75,
+   "best": 419.05,
+   "worst": 404.82,
+   "unit": "GB/s",
+   "watts": 105.5,
+   "celsius": 61.1,
+   "core_mhz": 2835.0,
+   "memory_mhz": 13801.0
+  },
+  "FP32 multiply-add": {
+   "median": 22.12,
+   "best": 23.89,
+   "worst": 21.89,
+   "unit": "TFLOP/s",
+   "watts": 130.7,
+   "celsius": 75.1,
+   "core_mhz": 2550.0,
+   "memory_mhz": 13801.0
+  },
+  "host to card": {
+   "median": 23.61,
+   "best": 24.8,
+   "worst": 23.4,
+   "unit": "GB/s",
+   "watts": 40.2,
+   "celsius": 55.0,
+   "core_mhz": 2850.0,
+   "memory_mhz": 13801.0
+  },
+  "card to host": {
+   "median": 26.46,
+   "best": 27.92,
+   "worst": 26.42,
+   "unit": "GB/s",
+   "watts": 42.6,
+   "celsius": 54.2,
+   "core_mhz": 2850.0,
+   "memory_mhz": 13801.0
+  },
+  "Q4_K matrix x 1 vector": {
+   "median": 209.11,
+   "best": 215.9,
+   "worst": 203.16,
+   "unit": "GB/s",
+   "watts": 179.7,
+   "celsius": 75.3,
+   "core_mhz": 2692.0,
+   "memory_mhz": 13801.0,
+   "weights_bytes": 4293918720
+  },
+  "Q4_K matrix x 8 vectors": {
+   "median": 543.7,
+   "best": 561.06,
+   "worst": 533.86,
+   "unit": "GB/s eff",
+   "watts": 169.0,
+   "celsius": 76.3,
+   "core_mhz": 2790.0,
+   "memory_mhz": 13801.0
+  },
+  "Q8_0 matrix x 1 vector": {
+   "median": 357.18,
+   "best": 365.25,
+   "worst": 346.11,
+   "unit": "GB/s",
+   "watts": 180.1,
+   "celsius": 75.0,
+   "core_mhz": 2602.0,
+   "memory_mhz": 13801.0,
+   "weights_bytes": 4293787648
+  },
+  "Q8_0 matrix x 8 vectors": {
+   "median": 1031.24,
+   "best": 1086.37,
+   "worst": 1021.33,
+   "unit": "GB/s eff",
+   "watts": 180.4,
+   "celsius": 78.4,
+   "core_mhz": 2737.0,
+   "memory_mhz": 13801.0
+  }
+ },
+ "started": "17:30:37",
+ "ended": "17:30:57",
+ "load_average": [
+  43.6,
+  42.8,
+  46.6
+ ],
+ "during": {
+  "others_busy_percent": {
+   "middle": 9.0,
+   "lowest": 0,
+   "highest": 91
+  },
+  "core_mhz": {
+   "middle": 2760.0,
+   "lowest": 2550.0,
+   "highest": 2850.0
+  },
+  "memory_mhz": {
+   "middle": 13801.0,
+   "lowest": 13801.0,
+   "highest": 13801.0
+  },
+  "watts": {
+   "middle": 165.88,
+   "lowest": 35.52,
+   "highest": 188.35
+  },
+  "celsius": {
+   "middle": 74.95,
+   "lowest": 54.09,
+   "highest": 79.14
+  },
+  "pstates": [
+   "P1"
+  ],
+  "clock_limits": [
+   "0x0000000000000400"
+  ],
+  "pcie": [
+   "gen 5 x8"
+  ]
+ }
+}
