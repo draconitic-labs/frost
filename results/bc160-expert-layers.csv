@@ -1,0 +1,5 @@
+tag,seconds,prompt,cached,generated,warm_tps,CUDA_upload_GB,CUDA_evictions,AMD_layers,AMD_evictions,AMD_peak,AMD_worker_fraction,AMD_after_1024,AMD_watts,allocations_MiB,min_host,min_nv
+live-ab-auto-1,69.2,4211,0,14,84.482,10.242,0,17,0,77.0,0.1932,0.1995,48.0,7497.0,12648,4218.0
+live-ab-solo-2,83.2,4211,0,14,66.518,22.967,19270,0,,,,,,,13888,2580.0
+live-ab-solo-3,79.25,4211,0,14,73.829,22.906,19171,0,,,,,,,12876,2711.0
+live-ab-auto-4,68.77,4211,0,14,84.309,11.028,398,17,0,81.0,0.1934,0.1994,42.0,7497.0,13702,2071.0

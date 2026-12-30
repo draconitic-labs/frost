@@ -1,0 +1,88 @@
+{
+ "card": "NVIDIA GeForce RTX 5060 Ti",
+ "bus": "0000:01:00.0",
+ "tests": {
+  "memory read": {
+   "median": 325.89,
+   "best": 400.34,
+   "worst": 275.96,
+   "unit": "GB/s",
+   "watts": 100.9,
+   "celsius": 55.4,
+   "core_mhz": 2842.0,
+   "memory_mhz": 13801.0
+  },
+  "FP32 multiply-add": {
+   "median": 18.46,
+   "best": 22.95,
+   "worst": 17.03,
+   "unit": "TFLOP/s",
+   "watts": 131.7,
+   "celsius": 70.1,
+   "core_mhz": 2775.0,
+   "memory_mhz": 13801.0
+  },
+  "host to card": {
+   "median": 24.01,
+   "best": 24.95,
+   "worst": 22.28,
+   "unit": "GB/s",
+   "watts": 53.9,
+   "celsius": 53.1,
+   "core_mhz": 2853.5,
+   "memory_mhz": 13801.0
+  },
+  "card to host": {
+   "median": 24.54,
+   "best": 26.51,
+   "worst": 23.72,
+   "unit": "GB/s",
+   "watts": 72.0,
+   "celsius": 56.3,
+   "core_mhz": 2850.0,
+   "memory_mhz": 13801.0
+  },
+  "Q4_K matrix x 1 vector": {
+   "median": 176.93,
+   "best": 209.94,
+   "worst": 147.28,
+   "unit": "GB/s",
+   "watts": 171.7,
+   "celsius": 72.9,
+   "core_mhz": 2782.0,
+   "memory_mhz": 13801.0,
+   "weights_bytes": 4293918720
+  },
+  "Q4_K matrix x 8 vectors": {
+   "median": 457.28,
+   "best": 544.89,
+   "worst": 385.3,
+   "unit": "GB/s eff",
+   "watts": 154.3,
+   "celsius": 70.7,
+   "core_mhz": 2790.0,
+   "memory_mhz": 13801.0
+  },
+  "Q8_0 matrix x 1 vector": {
+   "median": 385.78,
+   "best": 392.1,
+   "worst": 262.91,
+   "unit": "GB/s",
+   "watts": 177.8,
+   "celsius": 71.3,
+   "core_mhz": 2602.0,
+   "memory_mhz": 13801.0,
+   "weights_bytes": 4293787648
+  },
+  "Q8_0 matrix x 8 vectors": {
+   "median": 911.16,
+   "best": 1053.66,
+   "worst": 726.72,
+   "unit": "GB/s eff",
+   "watts": 165.0,
+   "celsius": 74.3,
+   "core_mhz": 2786.0,
+   "memory_mhz": 13801.0
+  }
+ }
+}

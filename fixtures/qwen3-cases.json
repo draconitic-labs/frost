@@ -1,0 +1,56 @@
+{
+  "reference": [
+    "--device",
+    "cuda"
+  ],
+  "rdo4": [
+    "--device",
+    "cuda",
+    "--strata",
+    "$STRATA_FILE",
+    "--depth",
+    "4",
+    "--packing",
+    "compact",
+    "--load-order",
+    "ordered"
+  ],
+  "rdo6": [
+    "--device",
+    "cuda",
+    "--strata",
+    "$STRATA_FILE",
+    "--depth",
+    "6",
+    "--packing",
+    "compact",
+    "--load-order",
+    "ordered"
+  ],
+  "rdo6_dense": [
+    "--device",
+    "cuda",
+    "--strata",
+    "$STRATA_FILE",
+    "--depth",
+    "6",
+    "--packing",
+    "dense",
+    "--load-order",
+    "pipeline"
+  ],
+  "rdo6_low_mlp": [
+    "--device",
+    "cuda",
+    "--strata",
+    "$STRATA_FILE",
+    "--depth",
+    "6",
+    "--packing",
+    "compact",
+    "--load-order",
+    "ordered",
+    "--tensor-depth",
+    "mlp.=4"
+  ]
+}

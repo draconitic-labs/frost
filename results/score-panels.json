@@ -1,0 +1,97 @@
+{
+  "tokens": [
+    13257,
+    71946,
+    11,
+    69892,
+    11
+  ],
+  "lanes": 1241600,
+  "max_abs": 1.52587890625e-05,
+  "rms": 1.5798667235312804e-06,
+  "oracle_sha256": "0607b2f60a3bd42f44120925d376c5d1310740afde1dd7970d98028f28e7bd07",
+  "argmax": [
+    653,
+    220,
+    69892,
+    11,
+    321
+  ],
+  "cases": {
+    "cpu_1": {
+      "sha256": "7f1446283859bc49490ae77ae7c7927c8bde179183f84feb01e4a0de317e4dd3",
+      "perplexity": 290.1166831407496,
+      "device": null
+    },
+    "cpu_4": {
+      "sha256": "7f1446283859bc49490ae77ae7c7927c8bde179183f84feb01e4a0de317e4dd3",
+      "perplexity": 290.1166831407496,
+      "device": null
+    },
+    "cpu_16": {
+      "sha256": "7f1446283859bc49490ae77ae7c7927c8bde179183f84feb01e4a0de317e4dd3",
+      "perplexity": 290.1166831407496,
+      "device": null
+    },
+    "cuda_1": {
+      "sha256": "7f1446283859bc49490ae77ae7c7927c8bde179183f84feb01e4a0de317e4dd3",
+      "perplexity": 290.1166831407496,
+      "device": {
+        "activation_upload_bytes": 36331520,
+        "embedding_launches": 0,
+        "evictions": 0,
+        "expert_weight_bytes": 1650941952,
+        "launches": 2915,
+        "matrix_kernel_ms": null,
+        "peak_weight_bytes": 4141260800,
+        "projected_weight_bytes": 15599943680,
+        "ranking_launches": 0,
+        "recurrent_launches": 150,
+        "result_download_bytes": 56815360,
+        "weight_bytes": 4141260800,
+        "weight_upload_bytes": 4141260800,
+        "workspace_bytes": 1026456
+      }
+    },
+    "cuda_4": {
+      "sha256": "7f1446283859bc49490ae77ae7c7927c8bde179183f84feb01e4a0de317e4dd3",
+      "perplexity": 290.1166831407496,
+      "device": {
+        "activation_upload_bytes": 36331520,
+        "embedding_launches": 0,
+        "evictions": 0,
+        "expert_weight_bytes": 1650941952,
+        "launches": 1316,
+        "matrix_kernel_ms": null,
+        "peak_weight_bytes": 4141260800,
+        "projected_weight_bytes": 9013723136,
+        "ranking_launches": 0,
+        "recurrent_launches": 150,
+        "result_download_bytes": 56815360,
+        "weight_bytes": 4141260800,
+        "weight_upload_bytes": 4141260800,
+        "workspace_bytes": 4104728
+      }
+    },
+    "cuda_16": {
+      "sha256": "7f1446283859bc49490ae77ae7c7927c8bde179183f84feb01e4a0de317e4dd3",
+      "perplexity": 290.1166831407496,
+      "device": {
+        "activation_upload_bytes": 36331520,
+        "embedding_launches": 0,
+        "evictions": 0,
+        "expert_weight_bytes": 1650941952,
+        "launches": 783,
+        "matrix_kernel_ms": null,
+        "peak_weight_bytes": 4141260800,
+        "projected_weight_bytes": 9013723136,
+        "ranking_launches": 0,
+        "recurrent_launches": 150,
+        "result_download_bytes": 56815360,
+        "weight_bytes": 4141260800,
+        "weight_upload_bytes": 4141260800,
+        "workspace_bytes": 5130904
+      }
+    }
+  }
+}

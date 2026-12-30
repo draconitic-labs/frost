@@ -1,0 +1,76 @@
+.version 8.0
+.target sm_80
+.address_size 64
+
+// Rank by numeric score descending and ID ascending. Both signed zeros share a sort
+// key. The final gather fetches the original score bits. Nonfinite inputs outrank
+// every finite key with a reserved ID so even k=1 reports the input error.
+.visible .entry tiles(.param .u64 scores,.param .u64 previous,.param .u64 output,
+                      .param .u32 n,.param .u32 k,.param .u32 first)
+{
+    .reg .b32 %r<25>; .reg .b64 %p<12>,%mine,%peer,%next; .reg .f32 %v;
+    .reg .pred %root,%padding,%finite,%zero,%take_larger,%higher,%in_range;
+    .shared .align 8 .b8 work[2048];
+    ld.param.u64 %p0,[scores]; ld.param.u64 %p1,[previous]; ld.param.u64 %p2,[output];
+    ld.param.u32 %r0,[n]; ld.param.u32 %r1,[k]; ld.param.u32 %r2,[first];
+    // Each verification position owns its vocabulary and every intermediate
+    // tile. Keep the key's token ID relative to this position.
+    mov.u32 %r19,%ctaid.y; mul.lo.u32 %r20,%r19,%r0;
+    mul.wide.u32 %p8,%r20,4; add.u64 %p0,%p0,%p8;
+    mul.wide.u32 %p8,%r20,8; add.u64 %p1,%p1,%p8;
+    mov.u32 %r21,%nctaid.x; mul.lo.u32 %r21,%r21,%r1; mul.lo.u32 %r21,%r21,%r19;
+    mul.wide.u32 %p8,%r21,8; add.u64 %p2,%p2,%p8;
+    mov.u32 %r3,%tid.x; mov.u32 %r4,%ctaid.x; mad.lo.u32 %r5,%r4,256,%r3;
+    mov.u32 %r6,work; shl.b32 %r7,%r3,3; add.u32 %r8,%r6,%r7;
+    mov.u64 %mine,0; setp.ge.u32 %padding,%r5,%r0; @%padding bra START;
+    setp.ne.u32 %root,%r2,0; @%root bra SCORE;
+    mul.wide.u32 %p3,%r5,8; add.u64 %p1,%p1,%p3; ld.global.u64 %mine,[%p1]; bra START;
+SCORE:
+    mul.wide.u32 %p3,%r5,4; add.u64 %p0,%p0,%p3; ld.global.f32 %v,[%p0];
+    testp.finite.f32 %finite,%v; @!%finite mov.u64 %mine,0xffffffff00000000; @!%finite bra START;
+    setp.eq.f32 %zero,%v,0f00000000; mov.b32 %r9,%v; @%zero mov.u32 %r9,0;
+    shr.s32 %r10,%r9,31; or.b32 %r10,%r10,0x80000000; xor.b32 %r11,%r9,%r10;
+    not.b32 %r12,%r5; mov.b64 %mine,{%r12,%r11};
+START:
+    st.shared.u64 [%r8],%mine;
+    mov.u32 %r13,2;
+LEVEL:
+    shr.u32 %r14,%r13,1;
+DISTANCE:
+    bar.sync 0;
+    xor.b32 %r15,%r3,%r14; shl.b32 %r15,%r15,3; add.u32 %r15,%r6,%r15;
+    ld.shared.u64 %peer,[%r15]; bar.sync 0;
+    // Lower lane takes greater for descending subsequences, upper lane takes it for ascending.
+    and.b32 %r16,%r3,%r13; and.b32 %r17,%r3,%r14;
+    setp.eq.u32 %take_larger,%r16,0; setp.ne.u32 %higher,%r17,0; xor.pred %take_larger,%take_larger,%higher;
+    @%take_larger max.u64 %next,%mine,%peer; @!%take_larger min.u64 %next,%mine,%peer;
+    mov.u64 %mine,%next; st.shared.u64 [%r8],%mine;
+    shr.u32 %r14,%r14,1; setp.ne.u32 %in_range,%r14,0; @%in_range bra DISTANCE;
+    shl.b32 %r13,%r13,1; setp.le.u32 %in_range,%r13,256; @%in_range bra LEVEL;
+    setp.ge.u32 %padding,%r3,%r1; @%padding ret;
+    mad.lo.u32 %r18,%r4,%r1,%r3;
+    mul.wide.u32 %p3,%r18,8; add.u64 %p2,%p2,%p3; st.global.u64 [%p2],%mine; ret;
+}
+
+// One 64-bit result per rank holds the token ID in its lower half and the original
+// FP32 score in its upper half. The k=1 path consumes the existing argmax's u32 ID.
+.visible .entry gather(.param .u64 scores,.param .u64 ranked,.param .u64 winner,
+                       .param .u64 pairs,.param .u32 k,.param .u32 one,.param .u32 vocabulary)
+{
+    .reg .b32 %r<10>; .reg .b64 %p<9>,%key,%pair; .reg .pred %end,%single,%invalid;
+    ld.param.u64 %p0,[scores]; ld.param.u64 %p1,[ranked]; ld.param.u64 %p2,[winner]; ld.param.u64 %p3,[pairs];
+    ld.param.u32 %r0,[k]; ld.param.u32 %r1,[one];
+    mov.u32 %r2,%tid.x; setp.ge.u32 %end,%r2,%r0; @%end ret;
+    mov.u32 %r6,%ctaid.y; mad.lo.u32 %r7,%r6,%r0,%r2;
+    mul.wide.u32 %p4,%r7,8; add.u64 %p3,%p3,%p4;
+    setp.ne.u32 %single,%r1,0; @%single bra GREEDY;
+    add.u64 %p1,%p1,%p4; ld.global.u64 %key,[%p1]; cvt.u32.u64 %r3,%key; not.b32 %r3,%r3; bra VALUE;
+GREEDY:
+    ld.global.u32 %r3,[%p2];
+VALUE:
+    ld.param.u32 %r5,[vocabulary]; setp.ge.u32 %invalid,%r3,%r5; mov.u32 %r4,0x7fc00000; @%invalid bra STORE;
+    mad.lo.u32 %r8,%r6,%r5,%r3;
+    mul.wide.u32 %p4,%r8,4; add.u64 %p0,%p0,%p4; ld.global.b32 %r4,[%p0];
+STORE:
+    mov.b64 %pair,{%r3,%r4}; st.global.u64 [%p3],%pair; ret;
+}
