@@ -46,7 +46,7 @@ Text only. A model with another shape is refused with the reason.
 | Qwen3.5 4B, Qwen3.8 27B | CUDA, recurrent state in main memory |
 | MiniCPM5 15B, Gemma 4 E4B | CUDA, attention in main memory |
 | Muse Glimmer 1.5, Inkling 2 Mini, Mistral 5 Nano and Flash | CUDA, experts fetched as needed |
-| SmolLM2 135M | CPU or CUDA |
+| SmolLM2 135M, the original folder | CPU or CUDA |
 
 ## Measured
 
